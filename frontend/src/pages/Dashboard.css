@@ -353,6 +353,16 @@
   margin-bottom: 16px;
 }
 
+.swap-warning-banner {
+  background: #FFF4E5;
+  border: 1px solid #F5C98B;
+  color: #8A5300;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.87rem;
+  margin-top: 16px;
+}
+
 .menu-disclaimer {
   color: #9A7F7F;
   font-size: 0.78rem;

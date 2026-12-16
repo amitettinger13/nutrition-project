@@ -9,6 +9,7 @@ import Card from '../components/Card';
 import Table from '../components/Table';
 import RecipeModal from '../components/RecipeModal';
 import AiChat from '../components/AiChat';
+import { menuTotal, isWithinTarget } from '../utils/menuRange';
 import './Dashboard.css';
 
 // Allowed goal keys used in the questionnaire goal dropdown
@@ -238,6 +239,12 @@ export default function Dashboard() {
     ? { factor: generatedMenu.scaleFactor }
     : null;
 
+  // Calorie total of the menu as displayed (after swaps); warn when it leaves target ±100
+  const allMealsShown = !!(displayedBreakfast && displayedLunch && displayedDinner);
+  const displayedTotal = menuTotal([displayedBreakfast, displayedLunch, displayedDinner]);
+  const targetCalories = Number(profile?.calories) || 0;
+  const outOfRange = allMealsShown && targetCalories > 0 && !isWithinTarget(displayedTotal, targetCalories);
+
   // Map of meal slot to the recipeId of the currently displayed recipe, used to mark table rows
   const currentIds = {
     breakfast: displayedBreakfast?.recipeId,
@@ -463,6 +470,14 @@ export default function Dashboard() {
                   {displayedDinner
                     ? <Card {...withFreshImage(displayedDinner)} onClick={() => setSelectedRecipe(displayedDinner)} />
                     : <NoMealCard label={t.table.mealTypes.dinner} msg={t.dashboard.noRecipeForMeal} />}
+                </div>
+              )}
+              {!loading && !fetchError && outOfRange && (
+                <div className="swap-warning-banner" role="alert">
+                  ⚠️ {(displayedTotal > targetCalories ? t.dashboard.swapWarningAbove : t.dashboard.swapWarningBelow)
+                    .replace('{total}', displayedTotal)
+                    .replace('{target}', targetCalories)
+                    .replace('{diff}', Math.abs(displayedTotal - targetCalories))}
                 </div>
               )}
               <p className="menu-disclaimer">{t.dashboard.disclaimer}</p>
