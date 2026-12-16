@@ -9,6 +9,7 @@ const UI = {
     placeholder: 'שאל שאלה על התפריט שלך...',
     send: 'שלח',
     error: 'אירעה שגיאה. נסה שוב.',
+    disclaimer: 'נוטרי הוא עוזר מבוסס בינה מלאכותית ועלול לטעות. התשובות אינן ייעוץ רפואי; לשאלות אישיות פנו לתזונאי בצ\'אט החי.',
     suggestions: [
       'הסבר לי על הערכים התזונתיים של התפריט שלי',
       'האם יש חלבון מספק בתפריט הנוכחי?',
@@ -20,6 +21,7 @@ const UI = {
     placeholder: 'Ask a question about your menu...',
     send: 'Send',
     error: 'An error occurred. Please try again.',
+    disclaimer: 'Nutri is an AI assistant and can make mistakes. Answers are not medical advice; for personal questions, contact the nutritionist in the live chat.',
     suggestions: [
       'Explain the nutritional values of my menu',
       'Is there enough protein in the current menu?',
@@ -162,6 +164,7 @@ export default function AiChat({ profile, menu }) {
           {isStreaming ? '⏳' : ui.send}
         </button>
       </form>
+      <p className="ai-disclaimer" dir={lang === 'he' ? 'rtl' : 'ltr'}>{ui.disclaimer}</p>
     </section>
   );
 }

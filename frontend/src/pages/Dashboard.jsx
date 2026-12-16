@@ -465,6 +465,7 @@ export default function Dashboard() {
                     : <NoMealCard label={t.table.mealTypes.dinner} msg={t.dashboard.noRecipeForMeal} />}
                 </div>
               )}
+              <p className="menu-disclaimer">{t.dashboard.disclaimer}</p>
             </section>
 
             {/* Table listing all compatible recipes with nutritional data and swap controls */}

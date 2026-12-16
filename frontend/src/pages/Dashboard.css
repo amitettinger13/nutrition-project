@@ -353,6 +353,13 @@
   margin-bottom: 16px;
 }
 
+.menu-disclaimer {
+  color: #9A7F7F;
+  font-size: 0.78rem;
+  margin: 12px 0 0;
+  line-height: 1.5;
+}
+
 .table-subtitle {
   color: #9A7F7F;
   font-size: 0.8rem;
