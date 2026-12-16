@@ -17,6 +17,9 @@ const GOAL_VALUES = ['loss', 'gain', 'health'];
 const ALLERGEN_KEYS = ['eggs', 'dairy', 'gluten', 'fish', 'nuts', 'soy'];
 
 const ACTIVITY_LEVELS = ['sedentary', 'light', 'moderate', 'active', 'very_active'];
+// Safety floor for the daily calorie target (same value as the server's MIN_CALORIES)
+const MIN_CALORIES = 1200;
+
 const ACTIVITY_MULTIPLIERS = {
   sedentary: 1.2, light: 1.375, moderate: 1.55, active: 1.725, very_active: 1.9,
 };
@@ -176,6 +179,10 @@ export default function Dashboard() {
     const errs = validateForm();
     if (Object.keys(errs).length > 0) { setFormErrors(errs); return; }
     const calories = calcCalories(Number(form.age), Number(form.weight), Number(form.height), form.goal, form.activityLevel);
+    if (calories < MIN_CALORIES) {
+      setFormErrors({ calories: t.dashboard.errCaloriesTooLow.replace('{cal}', calories).replace('{min}', MIN_CALORIES) });
+      return;
+    }
     const newProfile = { ...form, calories };
     localStorage.setItem(profileKey, JSON.stringify(newProfile));
     setProfile(newProfile);
@@ -364,6 +371,7 @@ export default function Dashboard() {
                 <span>{t.dashboard.vegetarianOnly}</span>
               </label>
 
+              {formErrors.calories && <p className="error-msg" role="alert">{formErrors.calories}</p>}
               <button type="submit" className="submit-btn">{t.dashboard.submit}</button>
             </form>
           </section>

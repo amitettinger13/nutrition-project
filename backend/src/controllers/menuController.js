@@ -2,6 +2,7 @@ const { Recipe, Ingredient } = require('../../models');
 
 const VALID_GOALS = ['loss', 'gain', 'health'];
 const TOLERANCE = 100;
+const MIN_CALORIES = 1200; // safety floor for a daily calorie target
 
 function ok(res, data, status = 200) {
   return res.status(status).json({ success: true, data, error: null });
@@ -33,6 +34,8 @@ async function generateMenu(req, res) {
 
     if (!targetCalories || typeof targetCalories !== 'number' || targetCalories <= 0)
       return fail(res, 'VALIDATION_ERROR', 'targetCalories must be a positive number', { field: 'targetCalories' });
+    if (targetCalories < MIN_CALORIES)
+      return fail(res, 'CALORIE_TARGET_TOO_LOW', `targetCalories must be at least ${MIN_CALORIES} kcal per day`, { field: 'targetCalories', min: MIN_CALORIES, targetCalories });
     if (!goal || !VALID_GOALS.includes(goal))
       return fail(res, 'VALIDATION_ERROR', `goal must be one of: ${VALID_GOALS.join(', ')}`, { field: 'goal' });
 
