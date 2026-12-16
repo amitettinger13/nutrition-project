@@ -67,6 +67,7 @@ CREATE TABLE IF NOT EXISTS user_settings (
   displayName        VARCHAR(255) NOT NULL DEFAULT '',
   language           ENUM('he', 'en') NOT NULL DEFAULT 'he',
   emailNotifications BOOLEAN NOT NULL DEFAULT FALSE,
+  sex                ENUM('male', 'female') NULL, -- see add_sex_to_user_settings.sql
   FOREIGN KEY (userId) REFERENCES users(userId) ON DELETE CASCADE
 );
 

@@ -25,6 +25,7 @@ const UserSettings = sequelize.define('UserSettings', {
   age:           { type: DataTypes.INTEGER,     allowNull: true },
   weight:        { type: DataTypes.FLOAT,        allowNull: true },
   height:        { type: DataTypes.FLOAT,        allowNull: true },
+  sex:           { type: DataTypes.ENUM('male', 'female'), allowNull: true }, // NULL = unknown (older profiles)
   goal:          { type: DataTypes.STRING(20),   allowNull: true },
   activityLevel: { type: DataTypes.STRING(20),   allowNull: true },
   allergies:     { type: DataTypes.TEXT,         allowNull: true },

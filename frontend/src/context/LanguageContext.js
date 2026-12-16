@@ -39,6 +39,9 @@ const translations = {
       heightLabel: 'גובה (ס"מ)',
       goalLabel: 'מטרה',
       goals: { loss: 'ירידה במשקל', gain: 'עלייה במסה', health: 'חיים בריאים' },
+      sexLabel: 'מין',
+      sexPlaceholder: 'בחר/י',
+      sexes: { male: 'זכר', female: 'נקבה' },
       activityLabel: 'רמת פעילות גופנית',
       activityLevels: {
         sedentary: 'יושבני (ללא פעילות)',
@@ -77,6 +80,7 @@ const translations = {
       errScaleTooLow: 'היעד הקלורי שלך ({cal} קק"ל) נמוך מדי עבור המתכונים הקיימים: אפשר להקטין מנות עד חצי, כלומר לפחות {min} קק"ל ליום. מומלץ לפנות לתזונאי לתפריט מותאם אישית.',
       errWeight: 'משקל חייב להיות בין 20 ל-300 ק"ג',
       errHeight: 'גובה חייב להיות בין 100 ל-250 ס"מ',
+      errSex: 'יש לבחור מין (משמש לחישוב הקלורי)',
     },
     table: {
       name: 'שם המתכון',
@@ -256,6 +260,9 @@ const translations = {
       heightLabel: 'Height (cm)',
       goalLabel: 'Goal',
       goals: { loss: 'Weight Loss', gain: 'Muscle Gain', health: 'Healthy Living' },
+      sexLabel: 'Sex',
+      sexPlaceholder: 'Select',
+      sexes: { male: 'Male', female: 'Female' },
       activityLabel: 'Activity Level',
       activityLevels: {
         sedentary: 'Sedentary (little/no exercise)',
@@ -294,6 +301,7 @@ const translations = {
       errScaleTooLow: 'Your calorie target ({cal} kcal) is too low for the available recipes: portions can be reduced to half at most, i.e. at least {min} kcal per day. Please contact the nutritionist for a personalized menu.',
       errWeight: 'Weight must be between 20 and 300 kg',
       errHeight: 'Height must be between 100 and 250 cm',
+      errSex: 'Please select sex (used for the calorie calculation)',
     },
     table: {
       name: 'Recipe Name',

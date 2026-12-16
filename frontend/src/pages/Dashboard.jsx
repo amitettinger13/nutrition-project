@@ -16,6 +16,7 @@ const GOAL_VALUES = ['loss', 'gain', 'health'];
 // Allergen keys that map to translated labels in LanguageContext
 const ALLERGEN_KEYS = ['eggs', 'dairy', 'gluten', 'fish', 'nuts', 'soy'];
 
+const SEX_VALUES = ['male', 'female'];
 const ACTIVITY_LEVELS = ['sedentary', 'light', 'moderate', 'active', 'very_active'];
 // Safety floor for the daily calorie target (same value as the server's MIN_CALORIES)
 const MIN_CALORIES = 1200;
@@ -24,9 +25,10 @@ const ACTIVITY_MULTIPLIERS = {
   sedentary: 1.2, light: 1.375, moderate: 1.55, active: 1.725, very_active: 1.9,
 };
 
-// Calculate daily calorie target using Mifflin-St Jeor BMR with user-supplied activity factor
-function calcCalories(age, weight, height, goal, activityLevel) {
-  const bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+// Calculate daily calorie target using Mifflin-St Jeor BMR with user-supplied activity factor.
+// Sex constant: +5 male, -161 female; unknown (older profiles) keeps +5.
+function calcCalories(age, weight, height, goal, activityLevel, sex) {
+  const bmr = 10 * weight + 6.25 * height - 5 * age + (sex === 'female' ? -161 : 5);
   const tdee = Math.round(bmr * (ACTIVITY_MULTIPLIERS[activityLevel] || 1.55));
   const adjustments = { loss: -500, gain: 300, health: 0 };
   return tdee + (adjustments[goal] || 0);
@@ -52,7 +54,7 @@ export default function Dashboard() {
   const savedProfile = JSON.parse(localStorage.getItem(profileKey) || 'null');
   const [profile, setProfile] = useState(savedProfile);
   const [form, setForm] = useState({
-    age: '', weight: '', height: '', goal: 'health',
+    age: '', weight: '', height: '', sex: '', goal: 'health',
     activityLevel: 'moderate',
     allergies: [], vegetarianOnly: false,
   });
@@ -77,7 +79,7 @@ export default function Dashboard() {
     getProfile()
       .then(({ data }) => {
         if (data) {
-          const calories = calcCalories(Number(data.age), Number(data.weight), Number(data.height), data.goal, data.activityLevel);
+          const calories = calcCalories(Number(data.age), Number(data.weight), Number(data.height), data.goal, data.activityLevel, data.sex);
           if (data.savedMenu) savedMenuRef.current = data.savedMenu;
           setProfile({ ...data, calories });
         }
@@ -150,6 +152,7 @@ export default function Dashboard() {
     if (!form.age || isNaN(form.age) || form.age < 10 || form.age > 120) errs.age = t.dashboard.errAge;
     if (!form.weight || isNaN(form.weight) || form.weight < 20 || form.weight > 300) errs.weight = t.dashboard.errWeight;
     if (!form.height || isNaN(form.height) || form.height < 100 || form.height > 250) errs.height = t.dashboard.errHeight;
+    if (!SEX_VALUES.includes(form.sex)) errs.sex = t.dashboard.errSex;
     return errs;
   }
 
@@ -190,7 +193,7 @@ export default function Dashboard() {
     e.preventDefault();
     const errs = validateForm();
     if (Object.keys(errs).length > 0) { setFormErrors(errs); return; }
-    const calories = calcCalories(Number(form.age), Number(form.weight), Number(form.height), form.goal, form.activityLevel);
+    const calories = calcCalories(Number(form.age), Number(form.weight), Number(form.height), form.goal, form.activityLevel, form.sex);
     if (calories < MIN_CALORIES) {
       setFormErrors({ calories: t.dashboard.errCaloriesTooLow.replace('{cal}', calories).replace('{min}', MIN_CALORIES) });
       return;
@@ -342,6 +345,16 @@ export default function Dashboard() {
                   <input name="height" type="number" value={form.height} onChange={handleFormChange} placeholder="170" />
                   {formErrors.height && <span className="error-msg">{formErrors.height}</span>}
                 </div>
+              </div>
+              <div className="field-group">
+                <label>{t.dashboard.sexLabel}</label>
+                <select name="sex" value={form.sex} onChange={handleFormChange}>
+                  <option value="" disabled>{t.dashboard.sexPlaceholder}</option>
+                  {SEX_VALUES.map((s) => (
+                    <option key={s} value={s}>{t.dashboard.sexes[s]}</option>
+                  ))}
+                </select>
+                {formErrors.sex && <span className="error-msg">{formErrors.sex}</span>}
               </div>
               <div className="field-group">
                 <label>{t.dashboard.goalLabel}</label>

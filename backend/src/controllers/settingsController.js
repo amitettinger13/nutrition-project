@@ -1,6 +1,7 @@
 const { User, UserSettings } = require('../../models');
 
 const VALID_LANGUAGES = ['he', 'en'];
+const VALID_SEXES = ['male', 'female'];
 const DEFAULTS = { firstName: '', lastName: '', language: 'he', emailNotifications: false };
 
 function ok(res, data, status = 200) {
@@ -64,6 +65,7 @@ async function getProfile(req, res) {
       age:           settings.age,
       weight:        settings.weight,
       height:        settings.height,
+      sex:           settings.sex || null,
       goal:          settings.goal,
       activityLevel: settings.activityLevel,
       allergies:     settings.allergies ? JSON.parse(settings.allergies) : [],
@@ -77,7 +79,9 @@ async function getProfile(req, res) {
 
 async function updateProfile(req, res) {
   try {
-    const { age, weight, height, goal, activityLevel, allergies, vegetarianOnly } = req.body;
+    const { age, weight, height, sex, goal, activityLevel, allergies, vegetarianOnly } = req.body;
+    if (sex != null && !VALID_SEXES.includes(sex))
+      return fail(res, 'VALIDATION_ERROR', `sex must be one of: ${VALID_SEXES.join(', ')}`, { field: 'sex' });
     await UserSettings.upsert({
       userId: req.user.userId,
       displayName: '',
@@ -86,12 +90,13 @@ async function updateProfile(req, res) {
       age: Number(age),
       weight: Number(weight),
       height: Number(height),
+      sex: sex || null,
       goal: goal || 'health',
       activityLevel: activityLevel || 'moderate',
       allergies: JSON.stringify(allergies || []),
       vegetarianOnly: !!vegetarianOnly,
     });
-    ok(res, { age, weight, height, goal, activityLevel, allergies, vegetarianOnly });
+    ok(res, { age, weight, height, sex: sex || null, goal, activityLevel, allergies, vegetarianOnly });
   } catch (err) {
     fail(res, 'INTERNAL_ERROR', err.message, {}, 500);
   }
