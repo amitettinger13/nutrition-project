@@ -1,0 +1,23 @@
+# Local MySQL for development. Passwords come from the root .env (gitignored, see .env.example).
+services:
+  mysql:
+    image: mysql:8
+    container_name: nutrition-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: nutrition
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_USER: ${MYSQL_USER:-nutrition_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:3307:3306"   # localhost only; 3307 avoids a local MySQL on 3306
+    volumes:
+      - nutrition_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  nutrition_mysql_data:

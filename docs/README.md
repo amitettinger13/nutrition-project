@@ -2,7 +2,7 @@
 
 אפליקציה Full-Stack לניהול תזונה אישית — יצירת תפריט יומי מותאם, צ'אט AI, ותקשורת בזמן אמת עם תזונאי.
 
-🌐 **Production:** https://nutrition-backend-0sku.onrender.com
+🖥️ **רץ מקומית בלבד** — MySQL ב-Docker, backend ב-Node, frontend ב-React (ראו Local Setup).
 
 ---
 
@@ -12,10 +12,10 @@
 |------|-----------|
 | Frontend | React (CRA), Axios, Socket.io-client |
 | Backend | Node.js + Express |
-| Database | MySQL על AWS RDS + Sequelize ORM |
+| Database | MySQL 8 (Docker, מקומי) + Sequelize ORM |
 | Real-time | Socket.io |
-| AI | Google Gemini API (SSE streaming) |
-| Deployment | Render — monorepo (backend מגיש את frontend build) |
+| AI | Groq API — `openai/gpt-oss-120b` (SSE streaming) |
+| Deployment | מקומי — backend מגיש את frontend build על http://localhost:3000 |
 
 ---
 
@@ -155,38 +155,31 @@
 
 ## Local Setup
 
+דרישות: Docker Desktop, Node.js 18+.
+
 ```bash
-# 1. Clone the repo
-git clone <repo-url>
+# 1. MySQL ב-Docker (מהשורש של הריפו)
+cp .env.example .env                 # קבע MYSQL_ROOT_PASSWORD / MYSQL_PASSWORD
+docker compose up -d                 # MySQL 8 על 127.0.0.1:3307, volume קבוע
 
 # 2. Backend
 cd backend
+cp .env.example .env                 # DB_PASSWORD = MYSQL_PASSWORD, וגם JWT_SECRET, GROQ_API_KEY
 npm install
-# צור קובץ .env:
-# DB_HOST=...  DB_USER=...  DB_PASSWORD=...  DB_NAME=nutrition
-# JWT_SECRET=your_secret
-# GEMINI_API_KEY=your_key
-# FRONTEND_URL=http://localhost:5173
-npm start
-# → http://localhost:3000
+npm run seed                         # יוצר טבלאות + 5 משתמשים + 6 מתכונים (מוחק נתונים קיימים!)
+node migrations/seedRecipes.js       # מוסיף 24 מתכונים
+npm start                            # → http://localhost:3000 (API + frontend build)
 
-# 3. Frontend (טאב נפרד)
+# 3. Frontend לפיתוח עם hot reload (טאב נפרד, אופציונלי)
 cd frontend
+cp .env.example .env                 # PORT=5173, REACT_APP_API_URL=http://localhost:3000
 npm install
-# צור קובץ .env:
-# REACT_APP_API_URL=http://localhost:3000
-npm start
-# → http://localhost:5173
+npm start                            # → http://localhost:5173
 ```
 
----
-
-## Deployment (Render)
-
-- **שרת אחד** מגיש גם backend וגם `frontend/build`
-- משתני סביבה מוגדרים ב-Render dashboard
-- לאחר כל שינוי frontend: `npm run build` → `git add frontend/build` → `git push`
-- Sequelize מריץ `sync({ alter: true })` בהפעלה — מוסיף עמודות חדשות אוטומטית
+- `http://localhost:3000` מגיש את `frontend/build` — אחרי שינוי ב-frontend: `npm run build` ב-`frontend` ו-commit ל-`frontend/build`.
+- Sequelize מריץ `sync({ alter: true })` בהפעלה — מוסיף עמודות חדשות אוטומטית.
+- עצירה: `docker compose stop` (הנתונים נשמרים ב-volume). איפוס מלא: `docker compose down -v`.
 
 ---
 
