@@ -86,6 +86,19 @@ async function chat(req, res) {
     });
   }
 
+  // Accept only user/assistant turns from the client (never 'system'), and only the last 20
+  const MAX_HISTORY = 20;
+  const history = messages
+    .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+    .slice(-MAX_HISTORY);
+  if (history.length === 0) {
+    return res.status(400).json({
+      success: false,
+      data: null,
+      error: { code: 'VALIDATION_ERROR', message: 'messages must contain user or assistant turns', details: {} },
+    });
+  }
+
   if (!process.env.GROQ_API_KEY) {
     return res.status(503).json({
       success: false,
@@ -104,7 +117,7 @@ async function chat(req, res) {
 
     const groqMessages = [
       { role: 'system', content: systemPrompt },
-      ...messages.map((m) => ({ role: m.role, content: m.content })),
+      ...history.map((m) => ({ role: m.role, content: m.content })),
     ];
 
     const stream = await getClient().chat.completions.create({
