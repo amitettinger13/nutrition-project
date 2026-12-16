@@ -125,4 +125,4 @@ async function generateMenu(req, res) {
   }
 }
 
-module.exports = { generateMenu };
+module.exports = { generateMenu, filterAllergens, scaleRecipe, MIN_CALORIES, MIN_SCALE, MAX_SCALE };

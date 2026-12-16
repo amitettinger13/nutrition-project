@@ -11,12 +11,13 @@ function getAuthHeaders() {
 
 // Stream a chat response from the AI endpoint using Server-Sent Events (SSE)
 // Calls onText for each arriving text chunk, onDone when complete, onError on failure
-export async function streamChat({ profile, menu, messages, lang }, onText, onDone, onError) {
+// payload: { profile, meals, scaleFactor, messages, lang }
+export async function streamChat(payload, onText, onDone, onError) {
   try {
     const response = await fetch(`${BASE_URL}/api/ai/chat`, {
       method: 'POST',
       headers: getAuthHeaders(),
-      body: JSON.stringify({ profile, menu, messages, lang }),
+      body: JSON.stringify(payload),
     });
 
     if (!response.ok) {

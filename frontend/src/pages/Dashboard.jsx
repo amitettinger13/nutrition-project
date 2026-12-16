@@ -64,6 +64,11 @@ export default function Dashboard() {
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(false);
   const [fetchError, setFetchError] = useState('');
+  const [fetchErrorCode, setFetchErrorCode] = useState('');
+  // "Ask Nutri": question to send to the menu chat, and the no-menu chat for a target below the minimum
+  const [chatPrefill, setChatPrefill] = useState(null);
+  const [floorChat, setFloorChat] = useState(null);
+  const chatRef = useRef(null);
   const [selectedRecipe, setSelectedRecipe] = useState(null);
   // Stores user-chosen meal overrides; takes priority over the auto-picked default recipes
   const [overrides, setOverrides] = useState({});
@@ -104,12 +109,14 @@ export default function Dashboard() {
     }
     setLoading(true);
     setFetchError('');
+    setFetchErrorCode('');
+    setFloorChat(null);
     setGeneratedMenu(null);
     setOverrides({});
     generateMenu(profile)
       .then((res) => {
         if (res.success) setGeneratedMenu(res.data);
-        else setFetchError(menuErrorMessage(res.error));
+        else { setFetchError(menuErrorMessage(res.error)); setFetchErrorCode(res.error?.code || ''); }
       })
       .catch(() => setFetchError(t.dashboard.menuError))
       .finally(() => setLoading(false));
@@ -169,6 +176,17 @@ export default function Dashboard() {
     return t.dashboard.menuError;
   }
 
+  // Open Nutri with a pre-filled question about the out-of-range menu
+  function askNutriAboutSwap() {
+    setChatPrefill({ text: t.dashboard.askNutriSwapQuestion, id: Date.now() });
+    chatRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Open a no-menu Nutri chat for a calorie target below the minimum
+  function askNutriAboutFloor(floorProfile) {
+    setFloorChat({ profile: floorProfile, prefill: { text: t.dashboard.askNutriFloorQuestion, id: Date.now() } });
+  }
+
   // Update a single form field by its input name attribute
   function handleFormChange(e) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -197,8 +215,10 @@ export default function Dashboard() {
     const calories = calcCalories(Number(form.age), Number(form.weight), Number(form.height), form.goal, form.activityLevel, form.sex);
     if (calories < MIN_CALORIES) {
       setFormErrors({ calories: t.dashboard.errCaloriesTooLow.replace('{cal}', calories).replace('{min}', MIN_CALORIES) });
+      setFloorChat((prev) => (prev ? { ...prev, profile: { ...form, calories } } : null));
       return;
     }
+    setFloorChat(null);
     const newProfile = { ...form, calories };
     localStorage.setItem(profileKey, JSON.stringify(newProfile));
     setProfile(newProfile);
@@ -257,6 +277,8 @@ export default function Dashboard() {
       breakfast: displayedBreakfast || null,
       lunch:     displayedLunch     || null,
       dinner:    displayedDinner    || null,
+      // keep the scale so a restored menu shows (and sends Nutri) the same factor
+      ...(scaleInfo ? { scaled: true, scaleFactor: scaleInfo.factor } : {}),
     };
     saveDailyMenu(menuToSave)
       .then(() => {
@@ -403,9 +425,18 @@ export default function Dashboard() {
                 <span>{t.dashboard.vegetarianOnly}</span>
               </label>
 
-              {formErrors.calories && <p className="error-msg" role="alert">{formErrors.calories}</p>}
+              {formErrors.calories && (
+                <p className="error-msg" role="alert">
+                  {formErrors.calories}{' '}
+                  <button type="button" className="ask-nutri-btn" onClick={() => askNutriAboutFloor({
+                    ...form,
+                    calories: calcCalories(Number(form.age), Number(form.weight), Number(form.height), form.goal, form.activityLevel, form.sex),
+                  })}>{t.dashboard.askNutri}</button>
+                </p>
+              )}
               <button type="submit" className="submit-btn">{t.dashboard.submit}</button>
             </form>
+            {floorChat && <AiChat profile={floorChat.profile} menu={null} prefill={floorChat.prefill} />}
           </section>
         ) : (
           // Phase 2: show the personalized menu once the profile is set
@@ -452,7 +483,17 @@ export default function Dashboard() {
               </div>
 
               {loading && <p className="loading-text">{t.dashboard.loading}</p>}
-              {fetchError && <p className="error-text">{fetchError}</p>}
+              {fetchError && (
+                <p className="error-text">
+                  {fetchError}
+                  {fetchErrorCode === 'CALORIE_TARGET_TOO_LOW' && (
+                    <>{' '}<button type="button" className="ask-nutri-btn" onClick={() => askNutriAboutFloor(profile)}>{t.dashboard.askNutri}</button></>
+                  )}
+                </p>
+              )}
+              {fetchErrorCode === 'CALORIE_TARGET_TOO_LOW' && floorChat && (
+                <AiChat profile={floorChat.profile} menu={null} prefill={floorChat.prefill} />
+              )}
               {/* Render one Card per meal slot, falling back to a placeholder if no recipe matches */}
               {scaleInfo && (
                 <div className="scaled-info-banner">
@@ -477,7 +518,8 @@ export default function Dashboard() {
                   ⚠️ {(displayedTotal > targetCalories ? t.dashboard.swapWarningAbove : t.dashboard.swapWarningBelow)
                     .replace('{total}', displayedTotal)
                     .replace('{target}', targetCalories)
-                    .replace('{diff}', Math.abs(displayedTotal - targetCalories))}
+                    .replace('{diff}', Math.abs(displayedTotal - targetCalories))}{' '}
+                  <button type="button" className="ask-nutri-btn" onClick={askNutriAboutSwap}>{t.dashboard.askNutri}</button>
                 </div>
               )}
               <p className="menu-disclaimer">{t.dashboard.disclaimer}</p>
@@ -512,10 +554,14 @@ export default function Dashboard() {
 
             {/* AI chat assistant — only shown after at least one meal card is available */}
             {!loading && !fetchError && (displayedBreakfast || displayedLunch || displayedDinner) && (
-              <AiChat
-                profile={profile}
-                menu={menu}
-              />
+              <div ref={chatRef}>
+                <AiChat
+                  profile={profile}
+                  menu={menu}
+                  scaleFactor={scaleInfo?.factor ?? 1}
+                  prefill={chatPrefill}
+                />
+              </div>
             )}
           </>
         )}

@@ -30,7 +30,9 @@ const UI = {
   },
 };
 
-export default function AiChat({ profile, menu }) {
+// menu: displayed meals, or null when no menu was built (calorie target below the minimum).
+// scaleFactor: the factor the dashboard displays. prefill: { text, id } — sent automatically when it changes.
+export default function AiChat({ profile, menu, scaleFactor = 1, prefill = null }) {
   const { lang } = useLanguage();
   const ui = UI[lang] || UI.he;
 
@@ -42,10 +44,18 @@ export default function AiChat({ profile, menu }) {
   const bottomRef = useRef(null);
   const profileRef = useRef(profile);
   const menuRef = useRef(menu);
+  const scaleRef = useRef(scaleFactor);
 
   useEffect(() => { messagesRef.current = messages; }, [messages]);
   useEffect(() => { profileRef.current = profile; }, [profile]);
   useEffect(() => { menuRef.current = menu; }, [menu]);
+  useEffect(() => { scaleRef.current = scaleFactor; }, [scaleFactor]);
+
+  // Send a pre-filled question (e.g. from the "Ask Nutri" buttons) whenever a new one arrives
+  useEffect(() => {
+    if (prefill?.text) sendMessage(prefill.text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefill]);
 
   useEffect(() => {
     if (messages.length > 0) {
@@ -53,16 +63,11 @@ export default function AiChat({ profile, menu }) {
     }
   }, [messages]);
 
-  function extractMeal(recipe) {
-    if (!recipe || !recipe.name) return null;
-    return {
-      name: recipe.name,
-      calories: recipe.calories,
-      protein: recipe.protein,
-      carbs: recipe.carbs,
-      fat: recipe.fat,
-      mealType: recipe.mealType,
-    };
+  // Only recipe ids are sent; the server reloads recipes and calories from the DB
+  function mealRefs(currentMenu) {
+    if (!currentMenu) return null;
+    const ref = (recipe) => (recipe?.recipeId ? { recipeId: recipe.recipeId } : null);
+    return { breakfast: ref(currentMenu.breakfast), lunch: ref(currentMenu.lunch), dinner: ref(currentMenu.dinner) };
   }
 
   async function sendMessage(text, currentProfile = profileRef.current, currentMenu = menuRef.current) {
@@ -73,14 +78,8 @@ export default function AiChat({ profile, menu }) {
     setInput('');
     setIsStreaming(true);
 
-    const safeMenu = {
-      breakfast: extractMeal(currentMenu?.breakfast),
-      lunch:     extractMeal(currentMenu?.lunch),
-      dinner:    extractMeal(currentMenu?.dinner),
-    };
-
     await streamChat(
-      { profile: currentProfile, menu: safeMenu, messages: history, lang },
+      { profile: currentProfile, meals: mealRefs(currentMenu), scaleFactor: scaleRef.current, messages: history, lang },
       (chunk) => {
         setMessages((prev) => {
           const updated = [...prev];
@@ -142,7 +141,7 @@ export default function AiChat({ profile, menu }) {
         <div ref={bottomRef} />
       </div>
 
-      {isEmpty && !isStreaming && (
+      {isEmpty && !isStreaming && menu && (
         <div className="ai-suggestions">
           {ui.suggestions.map((s, i) => (
             <button key={i} className="suggestion-chip" onClick={() => sendMessage(s, profile, menu)}>

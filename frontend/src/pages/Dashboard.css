@@ -363,6 +363,22 @@
   margin-top: 16px;
 }
 
+.ask-nutri-btn {
+  background: white;
+  color: #C07B6C;
+  border: 1.5px solid #EDD9D3;
+  padding: 4px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-inline-start: 6px;
+}
+
+.ask-nutri-btn:hover {
+  border-color: #C07B6C;
+}
+
 .menu-disclaimer {
   color: #9A7F7F;
   font-size: 0.78rem;
