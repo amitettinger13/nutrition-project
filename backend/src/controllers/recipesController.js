@@ -31,12 +31,14 @@ async function buildRecipeImagePrompt(name, ingredients, mealType, isVegetarian)
     const client = new Groq({ apiKey: process.env.GROQ_API_KEY });
     const ingList = (ingredients || []).map(i => i.name || i).join(', ');
     const res = await client.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
       messages: [{
         role: 'user',
         content: `You are a food photographer. Based on this recipe, write a SHORT English image prompt (max 12 words) describing what the dish looks like on a plate. Recipe name (Hebrew): "${name}". Main ingredients (Hebrew): ${ingList}. Meal type: ${mealType}.${isVegetarian ? ' Vegetarian dish.' : ''} Reply with ONLY the image prompt, no explanation.`,
       }],
-      max_tokens: 40,
+      // gpt-oss is a reasoning model: reasoning tokens count toward max_tokens
+      max_tokens: 300,
+      reasoning_effort: 'low',
     });
     return res.choices[0].message.content.trim();
   } catch {

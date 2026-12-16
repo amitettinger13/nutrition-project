@@ -1,5 +1,8 @@
 const Groq = require('groq-sdk');
 
+// Groq model ID; override with GROQ_MODEL (llama-3.3-70b-versatile was retired by Groq)
+const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+
 let groqClient = null;
 function getClient() {
   if (!groqClient) {
@@ -79,7 +82,7 @@ async function chat(req, res) {
     ];
 
     const stream = await getClient().chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: MODEL,
       messages: groqMessages,
       stream: true,
       max_tokens: 2048,
