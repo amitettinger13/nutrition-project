@@ -9,6 +9,8 @@ const UI = {
     placeholder: 'שאל שאלה על התפריט שלך...',
     send: 'שלח',
     error: 'אירעה שגיאה. נסה שוב.',
+    rateLimitBusy: 'נוטרי עמוס כרגע. המתינו כמה שניות ונסו שוב.',
+    rateLimitDaily: 'נוטרי הגיע למכסת השימוש היומית. אפשר לנסות שוב בעוד {min} דקות, או לפנות לתזונאי בצ\'אט החי.',
     disclaimer: 'נוטרי הוא עוזר מבוסס בינה מלאכותית ועלול לטעות. התשובות אינן ייעוץ רפואי; לשאלות אישיות פנו לתזונאי בצ\'אט החי.',
     suggestions: [
       'הסבר לי על הערכים התזונתיים של התפריט שלי',
@@ -21,6 +23,8 @@ const UI = {
     placeholder: 'Ask a question about your menu...',
     send: 'Send',
     error: 'An error occurred. Please try again.',
+    rateLimitBusy: 'Nutri is busy right now. Please wait a few seconds and try again.',
+    rateLimitDaily: 'Nutri has reached its daily usage limit. Try again in {min} minutes, or contact the nutritionist in the live chat.',
     disclaimer: 'Nutri is an AI assistant and can make mistakes. Answers are not medical advice; for personal questions, contact the nutritionist in the live chat.',
     suggestions: [
       'Explain the nutritional values of my menu',
@@ -89,18 +93,20 @@ export default function AiChat({ profile, menu, scaleFactor = 1, prefill = null 
         });
       },
       () => setIsStreaming(false),
-      (errMsg) => {
+      (errMsg, errObj) => {
         setIsStreaming(false);
-        const isRateLimit = errMsg && (
+        const isRateLimit = errObj?.code === 'RATE_LIMIT_EXCEEDED' || (typeof errMsg === 'string' && (
           errMsg.includes('RATE_LIMIT') ||
           errMsg.includes('rate limit') ||
           errMsg.includes('quota')
-        );
-        const displayMsg = isRateLimit
-          ? (lang === 'he'
-              ? 'שירות הבינה המלאכותית הגיע למגבלת הבקשות. המתן כ-30 שניות ונסה שוב.'
-              : 'AI rate limit reached. Please wait 30 seconds and try again.')
-          : ui.error;
+        ));
+        // Token-per-minute limit clears in seconds; the daily request limit needs minutes
+        const daily = errObj?.details?.limit === 'requests';
+        const displayMsg = !isRateLimit
+          ? ui.error
+          : daily
+          ? ui.rateLimitDaily.replace('{min}', Math.max(1, Math.ceil((errObj.details.retryAfterSeconds || 900) / 60)))
+          : ui.rateLimitBusy;
         setMessages((prev) => {
           const updated = [...prev];
           const last = updated.length - 1;

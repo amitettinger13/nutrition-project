@@ -256,15 +256,20 @@ async function chat(req, res) {
     const errMsg  = isRateLimit
       ? 'AI rate limit reached. Please wait a moment and try again.'
       : err.message;
-    console.error('[AI chat] GROQ ERROR:', isRateLimit ? '429 rate limit' : err.message);
+    // Which Groq limit was hit: tokens per minute (seconds to wait) or requests per day (minutes to wait)
+    const retryAfter = typeof err.headers?.get === 'function' ? err.headers.get('retry-after') : err.headers?.['retry-after'];
+    const details = isRateLimit
+      ? { limit: /requests per day|\(RPD\)/i.test(err.message || '') ? 'requests' : 'tokens', retryAfterSeconds: Math.ceil(Number(retryAfter)) || null }
+      : {};
+    console.error('[AI chat] GROQ ERROR:', isRateLimit ? `429 rate limit (${details.limit}, retry after ${details.retryAfterSeconds}s)` : err.message);
     if (!res.headersSent) {
       res.status(isRateLimit ? 429 : 500).json({
         success: false,
         data: null,
-        error: { code: errCode, message: errMsg, details: {} },
+        error: { code: errCode, message: errMsg, details },
       });
     } else if (!res.writableEnded) {
-      res.write(`data: ${JSON.stringify({ success: false, data: null, error: { code: errCode, message: errMsg, details: {} } })}\n\n`);
+      res.write(`data: ${JSON.stringify({ success: false, data: null, error: { code: errCode, message: errMsg, details } })}\n\n`);
       res.end();
     }
   }

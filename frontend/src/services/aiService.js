@@ -22,7 +22,7 @@ export async function streamChat(payload, onText, onDone, onError) {
 
     if (!response.ok) {
       const err = await response.json().catch(() => ({}));
-      onError(err?.error?.code || err?.error?.message || 'Server error');
+      onError(err?.error?.code || err?.error?.message || 'Server error', err?.error);
       return;
     }
 
@@ -47,7 +47,7 @@ export async function streamChat(payload, onText, onDone, onError) {
           const parsed = JSON.parse(payload);
           if (parsed.success && parsed.data?.text) onText(parsed.data.text);
           if (parsed.success && parsed.data?.done) { onDone(); return; }
-          if (!parsed.success && parsed.error) { onError(parsed.error.message || parsed.error); return; }
+          if (!parsed.success && parsed.error) { onError(parsed.error.message || parsed.error, parsed.error); return; }
         } catch {}
       }
     }
