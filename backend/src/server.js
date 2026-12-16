@@ -69,7 +69,9 @@ async function start() {
   try {
     await sequelize.authenticate();
     console.log('Database connection established.');
-    await sequelize.sync({ alter: true });
+    // Create missing tables only; never alter existing ones (alter + unique duplicated indexes).
+    // Schema changes go through migrations (see docs/README.md).
+    await sequelize.sync();
     console.log('Models synchronized.');
   } catch (err) {
     console.error('Database unavailable — starting without DB:', err.message);

@@ -178,8 +178,24 @@ npm start                            # → http://localhost:5173
 ```
 
 - `http://localhost:3000` מגיש את `frontend/build` — אחרי שינוי ב-frontend: `npm run build` ב-`frontend` ו-commit ל-`frontend/build`.
-- Sequelize מריץ `sync({ alter: true })` בהפעלה — מוסיף עמודות חדשות אוטומטית.
+- Sequelize מריץ `sync()` בהפעלה — יוצר רק טבלאות חסרות ולעולם **לא משנה** טבלאות קיימות. שינויי סכמה (עמודה חדשה וכו') נעשים דרך קובצי migration.
 - עצירה: `docker compose stop` (הנתונים נשמרים ב-volume). איפוס מלא: `docker compose down -v`.
+
+### Migrations (שינויי סכמה)
+
+קובצי SQL ב-`backend/migrations/*.sql` (למשל `add_sex_to_user_settings.sql`) מוחלים ידנית על ה-DB המקומי, מהשורש של הריפו:
+
+```bash
+# גיבוי לפני כל migration (התיקייה backups/ ב-.gitignore)
+mkdir -p backups
+docker compose exec -T mysql sh -c 'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --databases nutrition' > backups/nutrition-$(date +%Y%m%d-%H%M%S).sql
+
+# החלת migration
+docker compose exec -T mysql sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" nutrition' < backend/migrations/<file>.sql
+```
+
+- `npm run seed` מריץ `sync({ force: true })` ובונה את כל הטבלאות מחדש מהמודלים, כך שאחרי seed מלא אין צורך להחיל migrations ישנים.
+- כל migration חדש מעדכן גם את `backend/migrations/schema.sql` ואת המודל ב-`backend/models/`.
 
 ---
 

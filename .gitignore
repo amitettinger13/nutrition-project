@@ -1,3 +1,6 @@
 node_modules/
 .env
 .claude/
+
+# Local DB backups (mysqldump)
+backups/
