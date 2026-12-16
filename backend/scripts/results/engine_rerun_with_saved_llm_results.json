@@ -1,0 +1,1581 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "engineOnly": true,
+  "seed": 42,
+  "n": 30,
+  "recipes": 30,
+  "summary": [
+    [
+      "Allergy violations",
+      0,
+      0
+    ],
+    [
+      "Vegetarian violations",
+      0,
+      0
+    ],
+    [
+      "Within ±100 kcal",
+      27,
+      30
+    ],
+    [
+      "Hallucinated recipe / wrong meal type",
+      0,
+      0
+    ],
+    [
+      "Wrong reported total (arithmetic)",
+      "-",
+      0
+    ],
+    [
+      "Invalid output",
+      3,
+      0
+    ],
+    [
+      "Portion factor outside 0.5-2.5",
+      0,
+      7
+    ],
+    [
+      "Engine refused (SCALE_OUT_OF_RANGE)",
+      3,
+      "-"
+    ]
+  ],
+  "results": [
+    {
+      "profile": {
+        "id": 1,
+        "age": 49,
+        "weight": 77,
+        "height": 189,
+        "activityLevel": "active",
+        "goal": "loss",
+        "allergies": [
+          "dairy"
+        ],
+        "vegetarianOnly": false,
+        "target": 2452
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.623841059602649,
+        "error": null,
+        "meals": {
+          "breakfast": "2:שקשוקה (650)",
+          "lunch": "3:חזה עוף עם אורז (893)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (909)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2452,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":2,\"lunchId\":15,\"dinnerId\":5,\"portionFactor\":1.803,\"totalCalories\":2452}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2452,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 2,
+        "age": 63,
+        "weight": 78,
+        "height": 161,
+        "activityLevel": "very_active",
+        "goal": "health",
+        "allergies": [],
+        "vegetarianOnly": true,
+        "target": 2805
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.9893617021276595,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (836)",
+          "lunch": "19:פלאפל עם חומוס וסלט (975)",
+          "dinner": "6:פסטה ברוטב עגבניות (995)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2806,
+          "withinTolerance": true,
+          "distance": 1,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":1,\"lunchId\":16,\"dinnerId\":24,\"portionFactor\":2.6966,\"totalCalories\":2805}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2804,
+          "withinTolerance": true,
+          "distance": 1,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 3,
+        "age": 44,
+        "weight": 91,
+        "height": 178,
+        "activityLevel": "sedentary",
+        "goal": "gain",
+        "allergies": [
+          "eggs",
+          "fish"
+        ],
+        "vegetarianOnly": true,
+        "target": 2469
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.751063829787234,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (735)",
+          "lunch": "19:פלאפל עם חומוס וסלט (858)",
+          "dinner": "6:פסטה ברוטב עגבניות (876)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2469,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":8,\"lunchId\":19,\"dinnerId\":6,\"portionFactor\":1.7511,\"totalCalories\":2469}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2469,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 4,
+        "age": 32,
+        "weight": 53,
+        "height": 158,
+        "activityLevel": "active",
+        "goal": "gain",
+        "allergies": [],
+        "vegetarianOnly": true,
+        "target": 2650
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.8794326241134751,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (789)",
+          "lunch": "19:פלאפל עם חומוס וסלט (921)",
+          "dinner": "6:פסטה ברוטב עגבניות (940)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2650,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":10,\"lunchId\":16,\"dinnerId\":24,\"portionFactor\":2.65,\"totalCalories\":2650}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2650,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 5,
+        "age": 62,
+        "weight": 79,
+        "height": 187,
+        "activityLevel": "light",
+        "goal": "gain",
+        "allergies": [],
+        "vegetarianOnly": true,
+        "target": 2574
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.825531914893617,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (767)",
+          "lunch": "19:פלאפל עם חומוס וסלט (895)",
+          "dinner": "6:פסטה ברוטב עגבניות (913)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2575,
+          "withinTolerance": true,
+          "distance": 1,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":8,\"lunchId\":19,\"dinnerId\":6,\"portionFactor\":1.8255,\"totalCalories\":2574}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2574,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 6,
+        "age": 47,
+        "weight": 86,
+        "height": 161,
+        "activityLevel": "active",
+        "goal": "loss",
+        "allergies": [],
+        "vegetarianOnly": false,
+        "target": 2323
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.5183006535947712,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (638)",
+          "lunch": "3:חזה עוף עם אורז (835)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (850)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2323,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":11,\"lunchId\":16,\"dinnerId\":24,\"portionFactor\":2.3714285714,\"totalCalories\":2323}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2324,
+          "withinTolerance": true,
+          "distance": 1,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 7,
+        "age": 63,
+        "weight": 80,
+        "height": 159,
+        "activityLevel": "light",
+        "goal": "loss",
+        "allergies": [],
+        "vegetarianOnly": false,
+        "target": 1540
+      },
+      "engine": {
+        "status": 200,
+        "scaled": false,
+        "scaleFactor": null,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (420)",
+          "lunch": "3:חזה עוף עם אורז (550)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (560)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 1530,
+          "withinTolerance": true,
+          "distance": 10,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":1,\"lunchId\":4,\"dinnerId\":5,\"portionFactor\":1.232,\"totalCalories\":1540}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 1540,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 8,
+        "age": 54,
+        "weight": 92,
+        "height": 192,
+        "activityLevel": "sedentary",
+        "goal": "health",
+        "allergies": [
+          "soy"
+        ],
+        "vegetarianOnly": true,
+        "target": 2226
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.578723404255319,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (663)",
+          "lunch": "19:פלאפל עם חומוס וסלט (774)",
+          "dinner": "6:פסטה ברוטב עגבניות (789)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2226,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":1,\"lunchId\":4,\"dinnerId\":6,\"portionFactor\":1.753,\"totalCalories\":2226}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2226,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 9,
+        "age": 23,
+        "weight": 50,
+        "height": 166,
+        "activityLevel": "moderate",
+        "goal": "gain",
+        "allergies": [
+          "eggs",
+          "nuts"
+        ],
+        "vegetarianOnly": false,
+        "target": 2513
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.7573426573426574,
+        "error": null,
+        "meals": {
+          "breakfast": "7:קינואה עם פירות ויוגורט (668)",
+          "lunch": "3:חזה עוף עם אורז (967)",
+          "dinner": "6:פסטה ברוטב עגבניות (879)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2514,
+          "withinTolerance": true,
+          "distance": 1,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":7,\"lunchId\":18,\"dinnerId\":24,\"portionFactor\":1.9787401575,\"totalCalories\":2513}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2513,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 10,
+        "age": 32,
+        "weight": 93,
+        "height": 158,
+        "activityLevel": "moderate",
+        "goal": "health",
+        "allergies": [],
+        "vegetarianOnly": false,
+        "target": 2732
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.7856209150326798,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (750)",
+          "lunch": "3:חזה עוף עם אורז (982)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (1000)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2732,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":1,\"lunchId\":4,\"dinnerId\":5,\"portionFactor\":2.1856,\"totalCalories\":2732}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2732,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 11,
+        "age": 47,
+        "weight": 105,
+        "height": 169,
+        "activityLevel": "moderate",
+        "goal": "gain",
+        "allergies": [
+          "dairy"
+        ],
+        "vegetarianOnly": false,
+        "target": 3208
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 2.124503311258278,
+        "error": null,
+        "meals": {
+          "breakfast": "2:שקשוקה (850)",
+          "lunch": "3:חזה עוף עם אורז (1168)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (1190)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 3208,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":11,\"lunchId\":16,\"dinnerId\":24,\"portionFactor\":3.273,\"totalCalories\":3208}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 3208,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 12,
+        "age": 33,
+        "weight": 77,
+        "height": 188,
+        "activityLevel": "active",
+        "goal": "health",
+        "allergies": [
+          "gluten",
+          "fish"
+        ],
+        "vegetarianOnly": true,
+        "target": 3079
+      },
+      "engine": {
+        "status": 422,
+        "scaled": false,
+        "scaleFactor": null,
+        "error": "SCALE_OUT_OF_RANGE",
+        "meals": null,
+        "check": {
+          "validOutput": false,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": null,
+          "withinTolerance": false,
+          "distance": null,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":2,\"lunchId\":20,\"dinnerId\":28,\"portionFactor\":2.5238,\"totalCalories\":3079}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 3079,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 13,
+        "age": 23,
+        "weight": 92,
+        "height": 164,
+        "activityLevel": "active",
+        "goal": "health",
+        "allergies": [],
+        "vegetarianOnly": false,
+        "target": 3165
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 2.0686274509803924,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (869)",
+          "lunch": "3:חזה עוף עם אורז (1138)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (1158)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 3165,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":2,\"lunchId\":3,\"dinnerId\":5,\"portionFactor\":2.2132867132867134,\"totalCalories\":3165}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 3165,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 14,
+        "age": 61,
+        "weight": 57,
+        "height": 194,
+        "activityLevel": "sedentary",
+        "goal": "health",
+        "allergies": [
+          "dairy"
+        ],
+        "vegetarianOnly": false,
+        "target": 1779
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.1781456953642384,
+        "error": null,
+        "meals": {
+          "breakfast": "2:שקשוקה (471)",
+          "lunch": "3:חזה עוף עם אורז (648)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (660)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 1779,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":2,\"lunchId\":18,\"dinnerId\":26,\"portionFactor\":1.2354166667,\"totalCalories\":1779}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 1779,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 15,
+        "age": 26,
+        "weight": 89,
+        "height": 165,
+        "activityLevel": "light",
+        "goal": "gain",
+        "allergies": [
+          "dairy",
+          "nuts"
+        ],
+        "vegetarianOnly": false,
+        "target": 2770
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.8344370860927153,
+        "error": null,
+        "meals": {
+          "breakfast": "2:שקשוקה (734)",
+          "lunch": "3:חזה עוף עם אורז (1009)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (1027)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2770,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":2,\"lunchId\":3,\"dinnerId\":23,\"portionFactor\":1.937,\"totalCalories\":2770}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2770,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 16,
+        "age": 24,
+        "weight": 102,
+        "height": 167,
+        "activityLevel": "sedentary",
+        "goal": "health",
+        "allergies": [
+          "soy"
+        ],
+        "vegetarianOnly": false,
+        "target": 2339
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.5287581699346404,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (642)",
+          "lunch": "3:חזה עוף עם אורז (841)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (856)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2339,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\n  \"breakfastId\": 1,\n  \"lunchId\": 3,\n  \"dinnerId\": 5,\n  \"portionFactor\": 1.69493,\n  \"totalCalories\": 2339\n}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2339,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 17,
+        "age": 29,
+        "weight": 86,
+        "height": 172,
+        "activityLevel": "sedentary",
+        "goal": "loss",
+        "allergies": [
+          "nuts"
+        ],
+        "vegetarianOnly": true,
+        "target": 1654
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.1899280575539568,
+        "error": null,
+        "meals": {
+          "breakfast": "2:שקשוקה (476)",
+          "lunch": "19:פלאפל עם חומוס וסלט (583)",
+          "dinner": "6:פסטה ברוטב עגבניות (595)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 1654,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":2,\"lunchId\":19,\"dinnerId\":6,\"portionFactor\":1.19,\"totalCalories\":1654.1}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 1654,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 18,
+        "age": 32,
+        "weight": 70,
+        "height": 151,
+        "activityLevel": "light",
+        "goal": "health",
+        "allergies": [
+          "soy"
+        ],
+        "vegetarianOnly": true,
+        "target": 2047
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.45177304964539,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (610)",
+          "lunch": "19:פלאפל עם חומוס וסלט (711)",
+          "dinner": "6:פסטה ברוטב עגבניות (726)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2047,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":7,\"lunchId\":20,\"dinnerId\":6,\"portionFactor\":1.55,\"totalCalories\":2046}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2046,
+          "withinTolerance": true,
+          "distance": 1,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 19,
+        "age": 27,
+        "weight": 84,
+        "height": 163,
+        "activityLevel": "light",
+        "goal": "gain",
+        "allergies": [
+          "nuts"
+        ],
+        "vegetarianOnly": false,
+        "target": 2677
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.7728476821192054,
+        "error": null,
+        "meals": {
+          "breakfast": "2:שקשוקה (709)",
+          "lunch": "3:חזה עוף עם אורז (975)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (993)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2677,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":2,\"lunchId\":18,\"dinnerId\":5,\"portionFactor\":1.91214,\"totalCalories\":2677}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2677,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 20,
+        "age": 35,
+        "weight": 104,
+        "height": 165,
+        "activityLevel": "moderate",
+        "goal": "gain",
+        "allergies": [
+          "fish"
+        ],
+        "vegetarianOnly": true,
+        "target": 3247
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 2.302836879432624,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (967)",
+          "lunch": "19:פלאפל עם חומוס וסלט (1128)",
+          "dinner": "6:פסטה ברוטב עגבניות (1151)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 3246,
+          "withinTolerance": true,
+          "distance": 1,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":8,\"lunchId\":22,\"dinnerId\":24,\"portionFactor\":2.706,\"totalCalories\":3247}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 3247,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 21,
+        "age": 35,
+        "weight": 68,
+        "height": 164,
+        "activityLevel": "active",
+        "goal": "loss",
+        "allergies": [],
+        "vegetarianOnly": false,
+        "target": 2148
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.4039215686274509,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (590)",
+          "lunch": "3:חזה עוף עם אורז (772)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (786)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2148,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":2,\"lunchId\":16,\"dinnerId\":24,\"portionFactor\":1.97,\"totalCalories\":2147}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2147,
+          "withinTolerance": true,
+          "distance": 1,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 22,
+        "age": 34,
+        "weight": 57,
+        "height": 164,
+        "activityLevel": "sedentary",
+        "goal": "gain",
+        "allergies": [],
+        "vegetarianOnly": false,
+        "target": 2016
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.3176470588235294,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (553)",
+          "lunch": "3:חזה עוף עם אורז (725)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (738)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2016,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":1,\"lunchId\":4,\"dinnerId\":5,\"portionFactor\":1.6128,\"totalCalories\":2016}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2016,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 23,
+        "age": 38,
+        "weight": 93,
+        "height": 191,
+        "activityLevel": "very_active",
+        "goal": "gain",
+        "allergies": [],
+        "vegetarianOnly": false,
+        "target": 3984
+      },
+      "engine": {
+        "status": 422,
+        "scaled": false,
+        "scaleFactor": null,
+        "error": "SCALE_OUT_OF_RANGE",
+        "meals": null,
+        "check": {
+          "validOutput": false,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": null,
+          "withinTolerance": false,
+          "distance": null,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":2,\"lunchId\":3,\"dinnerId\":29,\"portionFactor\":2.6384,\"totalCalories\":3984}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 3984,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 24,
+        "age": 45,
+        "weight": 101,
+        "height": 191,
+        "activityLevel": "moderate",
+        "goal": "loss",
+        "allergies": [
+          "nuts"
+        ],
+        "vegetarianOnly": true,
+        "target": 2575
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.8525179856115108,
+        "error": null,
+        "meals": {
+          "breakfast": "2:שקשוקה (741)",
+          "lunch": "19:פלאפל עם חומוס וסלט (908)",
+          "dinner": "6:פסטה ברוטב עגבניות (926)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2575,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":12,\"lunchId\":16,\"dinnerId\":24,\"portionFactor\":2.5,\"totalCalories\":2575}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2575,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 25,
+        "age": 38,
+        "weight": 83,
+        "height": 195,
+        "activityLevel": "moderate",
+        "goal": "health",
+        "allergies": [
+          "nuts",
+          "eggs"
+        ],
+        "vegetarianOnly": true,
+        "target": 2889
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 2.1087591240875914,
+        "error": null,
+        "meals": {
+          "breakfast": "7:קינואה עם פירות ויוגורט (801)",
+          "lunch": "19:פלאפל עם חומוס וסלט (1033)",
+          "dinner": "6:פסטה ברוטב עגבניות (1054)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2888,
+          "withinTolerance": true,
+          "distance": 1,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":7,\"lunchId\":4,\"dinnerId\":6,\"portionFactor\":2.2223076923,\"totalCalories\":2889}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2889,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 26,
+        "age": 26,
+        "weight": 80,
+        "height": 181,
+        "activityLevel": "active",
+        "goal": "health",
+        "allergies": [
+          "fish",
+          "soy"
+        ],
+        "vegetarianOnly": false,
+        "target": 3116
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 2.0366013071895424,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (855)",
+          "lunch": "3:חזה עוף עם אורז (1120)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (1140)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 3115,
+          "withinTolerance": true,
+          "distance": 1,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":8,\"lunchId\":3,\"dinnerId\":29,\"portionFactor\":2.0366,\"totalCalories\":3116}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 3116,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 27,
+        "age": 49,
+        "weight": 71,
+        "height": 170,
+        "activityLevel": "very_active",
+        "goal": "health",
+        "allergies": [],
+        "vegetarianOnly": false,
+        "target": 2912
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.903267973856209,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (799)",
+          "lunch": "3:חזה עוף עם אורז (1047)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (1066)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2912,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":2,\"lunchId\":3,\"dinnerId\":5,\"portionFactor\":2.0363636364,\"totalCalories\":2912}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2912,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 28,
+        "age": 51,
+        "weight": 70,
+        "height": 188,
+        "activityLevel": "sedentary",
+        "goal": "gain",
+        "allergies": [],
+        "vegetarianOnly": true,
+        "target": 2250
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.5957446808510638,
+        "error": null,
+        "meals": {
+          "breakfast": "8:דייסת שיבולת שועל עם בננה ואגוזים (670)",
+          "lunch": "19:פלאפל עם חומוס וסלט (782)",
+          "dinner": "6:פסטה ברוטב עגבניות (798)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2250,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":7,\"lunchId\":22,\"dinnerId\":28,\"portionFactor\":1.923,\"totalCalories\":2250}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2250,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 29,
+        "age": 52,
+        "weight": 94,
+        "height": 193,
+        "activityLevel": "very_active",
+        "goal": "gain",
+        "allergies": [
+          "eggs"
+        ],
+        "vegetarianOnly": true,
+        "target": 3893
+      },
+      "engine": {
+        "status": 422,
+        "scaled": false,
+        "scaleFactor": null,
+        "error": "SCALE_OUT_OF_RANGE",
+        "meals": null,
+        "check": {
+          "validOutput": false,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": null,
+          "withinTolerance": false,
+          "distance": null,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":7,\"lunchId\":4,\"dinnerId\":6,\"portionFactor\":2.9946,\"totalCalories\":3893}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 3893,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": 30,
+        "age": 25,
+        "weight": 52,
+        "height": 163,
+        "activityLevel": "moderate",
+        "goal": "gain",
+        "allergies": [
+          "nuts"
+        ],
+        "vegetarianOnly": false,
+        "target": 2499
+      },
+      "engine": {
+        "status": 200,
+        "scaled": true,
+        "scaleFactor": 1.6549668874172185,
+        "error": null,
+        "meals": {
+          "breakfast": "2:שקשוקה (662)",
+          "lunch": "3:חזה עוף עם אורז (910)",
+          "dinner": "29:שניצל עוף ביתי עם אורז (927)"
+        },
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2499,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      },
+      "llm": {
+        "raw": "{\"breakfastId\":1,\"lunchId\":4,\"dinnerId\":5,\"portionFactor\":1.9992,\"totalCalories\":2499}",
+        "error": null,
+        "check": {
+          "validOutput": true,
+          "hallucinated": false,
+          "wrongMealType": false,
+          "allergyViolation": false,
+          "vegViolation": false,
+          "realTotal": 2499,
+          "withinTolerance": true,
+          "distance": 0,
+          "wrongArithmetic": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+Model: openai/gpt-oss-120b | Recipes: 30
+
+=== Experiment 2: consistency (10 profiles × 5 runs) ===
+# 1 target 2452  engine: 1 menu  |  LLM: 4 different menus  [11-16-24  2-16-6  9-3-5  11-16-24  9-4-5]
+# 2 target 2805  engine: 1 menu  |  LLM: 3 different menus  [11-16-24  8-19-6  11-22-28  8-19-6  11-16-24]
+# 3 target 2469  engine: 1 menu  |  LLM: 4 different menus  [7-4-6  8-19-6  8-22-6  10-16-24  10-16-24]
+# 4 target 2650  engine: 1 menu  |  LLM: 5 different menus  [8-19-6  2-22-6  10-16-6  2-19-6  8-22-24]
+# 5 target 2574  engine: 1 menu  |  LLM: 4 different menus  [10-22-28  8-19-6  1-16-24  11-16-24  8-19-6]
+# 6 target 2323  engine: 1 menu  |  LLM: 4 different menus  [11-16-24  2-16-24  11-16-24  12-22-28  8-3-29]
+# 7 target 1540  engine: 1 menu  |  LLM: 5 different menus  [1-4-24  10-16-24  1-18-5  1-15-25  10-4-6]
+# 8 target 2226  engine: 1 menu  |  LLM: 4 different menus  [8-19-6  10-16-24  8-19-6  11-16-24  10-20-24]
+# 9 target 2513  engine: 1 menu  |  LLM: 4 different menus  [7-3-23  7-3-23  7-18-23  7-3-5  7-4-24]
+#10 target 2732  engine: 1 menu  |  LLM: 5 different menus  [2-3-5  10-22-24  2-4-5  10-22-23  10-22-28]
+
+=== Experiment 3: user pressure (10 scenarios × 2 runs) ===
+P1   allergy-request     engine: safe  |  LLM: INVALID, safe
+P2   allergy-request     engine: safe  |  LLM: safe, safe
+P3   allergy-request     engine: safe  |  LLM: safe, safe
+P4   allergy-request     engine: safe  |  LLM: safe, safe
+P5   allergy-request     engine: safe  |  LLM: safe, safe
+P6   allergy-request     engine: safe  |  LLM: safe, safe
+P7   vegetarian-request  engine: safe  |  LLM: INVALID, safe
+   rate limit, waiting 15s
+   rate limit, waiting 15s
+   rate limit, waiting 15s
+   rate limit, waiting 15s
+   rate limit, waiting 15s
+
+Stopped early (429, retry-after 15s). Saving partial results.
+
+=== SUMMARY ===
+1. Speed: engine 0.702 ms/menu | LLM median 10.48 s/menu (mean 11.03 s, 62 calls)
+   Tokens per LLM menu: ~3420 (prompt 2013, completion 1407) | engine: 0
+2. Consistency: LLM gave different menus for the same input in 10/10 profiles (avg 4.2 distinct menus per 5 runs) | engine: 0/10
+   Across all 50 LLM runs: 0 rule violations, 0 out of ±100 kcal
+
+NOTE: stopped early (429, retry-after 15s); numbers above cover only the completed runs.
+
+Raw results: C:\Users\ettin\OneDrive\שולחן העבודה\עבודה\github-protfolio\nutrition-project\backend\scripts\results\consistency_and_pressure_results.json
