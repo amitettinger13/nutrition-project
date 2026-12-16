@@ -3,6 +3,8 @@ const { Recipe, Ingredient } = require('../../models');
 const VALID_GOALS = ['loss', 'gain', 'health'];
 const TOLERANCE = 100;
 const MIN_CALORIES = 1200; // safety floor for a daily calorie target
+const MIN_SCALE = 0.5;     // portions may be halved at most
+const MAX_SCALE = 2.5;     // portions may be multiplied by 2.5 at most
 
 function ok(res, data, status = 200) {
   return res.status(status).json({ success: true, data, error: null });
@@ -96,11 +98,22 @@ async function generateMenu(req, res) {
       const rawTotal = topB.calories + topL.calories + topD.calories;
       const scale    = targetCalories / rawTotal;
 
+      if (scale < MIN_SCALE || scale > MAX_SCALE) {
+        return fail(res, 'SCALE_OUT_OF_RANGE',
+          `Reaching ${targetCalories} kcal would need portions scaled x${scale.toFixed(2)} (allowed ${MIN_SCALE}-${MAX_SCALE})`,
+          { targetCalories, direction: scale > MAX_SCALE ? 'high' : 'low', scaleFactor: Math.round(scale * 100) / 100, minScale: MIN_SCALE, maxScale: MAX_SCALE,
+            minCalories: Math.round(rawTotal * MIN_SCALE), maxCalories: Math.round(rawTotal * MAX_SCALE) }, 422);
+      }
+
+      const sB = scaleRecipe(topB, scale);
+      const sL = scaleRecipe(topL, scale);
+      const sD = scaleRecipe(topD, scale);
+
       return ok(res, {
-        breakfast:     scaleRecipe(topB, scale),
-        lunch:         scaleRecipe(topL, scale),
-        dinner:        scaleRecipe(topD, scale),
-        totalCalories: targetCalories,
+        breakfast:     sB,
+        lunch:         sL,
+        dinner:        sD,
+        totalCalories: sB.calories + sL.calories + sD.calories, // sum of the displayed (rounded) meals
         scaled:        true,
         scaleFactor:   scale,
       });

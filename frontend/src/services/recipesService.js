@@ -27,13 +27,20 @@ export async function deleteRecipe(id) {
   return res.data;
 }
 
-// Generate a matched daily menu from the backend given the user's nutrition profile
+// Generate a matched daily menu from the backend given the user's nutrition profile.
+// API errors (4xx/5xx with the standard { success:false, error } body) are returned, not thrown,
+// so the caller can show a message for the specific error code.
 export async function generateMenu(profile) {
-  const res = await api.post('/api/menu/generate', {
-    targetCalories: profile.calories,
-    goal:           profile.goal,
-    vegetarianOnly: !!profile.vegetarianOnly,
-    allergies:      profile.allergies || [],
-  });
-  return res.data;
+  try {
+    const res = await api.post('/api/menu/generate', {
+      targetCalories: profile.calories,
+      goal:           profile.goal,
+      vegetarianOnly: !!profile.vegetarianOnly,
+      allergies:      profile.allergies || [],
+    });
+    return res.data;
+  } catch (err) {
+    if (err.response?.data?.error?.code) return err.response.data;
+    throw err;
+  }
 }

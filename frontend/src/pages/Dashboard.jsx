@@ -106,7 +106,7 @@ export default function Dashboard() {
     generateMenu(profile)
       .then((res) => {
         if (res.success) setGeneratedMenu(res.data);
-        else setFetchError(t.dashboard.menuError);
+        else setFetchError(menuErrorMessage(res.error));
       })
       .catch(() => setFetchError(t.dashboard.menuError))
       .finally(() => setLoading(false));
@@ -151,6 +151,18 @@ export default function Dashboard() {
     if (!form.weight || isNaN(form.weight) || form.weight < 20 || form.weight > 300) errs.weight = t.dashboard.errWeight;
     if (!form.height || isNaN(form.height) || form.height < 100 || form.height > 250) errs.height = t.dashboard.errHeight;
     return errs;
+  }
+
+  // Map a menu API error code to a specific, friendly message (falls back to the generic one)
+  function menuErrorMessage(error) {
+    const d = error?.details || {};
+    if (error?.code === 'CALORIE_TARGET_TOO_LOW')
+      return t.dashboard.errCaloriesTooLow.replace('{cal}', d.targetCalories).replace('{min}', d.min);
+    if (error?.code === 'SCALE_OUT_OF_RANGE')
+      return d.direction === 'high'
+        ? t.dashboard.errScaleTooHigh.replace('{cal}', d.targetCalories).replace('{max}', d.maxCalories)
+        : t.dashboard.errScaleTooLow.replace('{cal}', d.targetCalories).replace('{min}', d.minCalories);
+    return t.dashboard.menuError;
   }
 
   // Update a single form field by its input name attribute
