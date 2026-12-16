@@ -24,6 +24,13 @@ function buildSystemPrompt(profile, menu) {
   const totalCal = (Number(menu.breakfast?.calories) || 0)
                  + (Number(menu.lunch?.calories)     || 0)
                  + (Number(menu.dinner?.calories)    || 0);
+  // Daily macro totals, computed here so the model never has to add them up
+  const sumMacro = (key) => Math.round(
+    ((Number(menu.breakfast?.[key]) || 0) + (Number(menu.lunch?.[key]) || 0) + (Number(menu.dinner?.[key]) || 0)) * 10
+  ) / 10;
+  const totalProtein = sumMacro('protein');
+  const totalCarbs   = sumMacro('carbs');
+  const totalFat     = sumMacro('fat');
 
   const dietaryLines = [];
   if (profile.vegetarianOnly) dietaryLines.push('תזונה: צמחוני בלבד');
@@ -33,7 +40,7 @@ function buildSystemPrompt(profile, menu) {
 
 [הקשר פנימי — אל תציג מידע זה למשתמש אלא אם נשאל עליו]
 פרופיל: גיל ${profile.age}, משקל ${profile.weight} ק"ג, גובה ${profile.height} ס"מ, מטרה: ${goal}, יעד קלורי: ${profile.calories} קל/יום. ${dietaryLines.join(', ')}
-תפריט היום: בוקר — ${formatMeal(menu.breakfast)}. צהריים — ${formatMeal(menu.lunch)}. ערב — ${formatMeal(menu.dinner)}. סה"כ ${totalCal} קלוריות.
+תפריט היום: בוקר — ${formatMeal(menu.breakfast)}. צהריים — ${formatMeal(menu.lunch)}. ערב — ${formatMeal(menu.dinner)}. סה"כ יומי: ${totalCal} קלוריות | חלבון: ${totalProtein}g | פחמימות: ${totalCarbs}g | שומן: ${totalFat}g.
 [סוף הקשר פנימי]
 
 כללים:
