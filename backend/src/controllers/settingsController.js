@@ -82,11 +82,7 @@ async function updateProfile(req, res) {
     const { age, weight, height, sex, goal, activityLevel, allergies, vegetarianOnly } = req.body;
     if (sex != null && !VALID_SEXES.includes(sex))
       return fail(res, 'VALIDATION_ERROR', `sex must be one of: ${VALID_SEXES.join(', ')}`, { field: 'sex' });
-    await UserSettings.upsert({
-      userId: req.user.userId,
-      displayName: '',
-      language: 'he',
-      emailNotifications: false,
+    const profileFields = {
       age: Number(age),
       weight: Number(weight),
       height: Number(height),
@@ -95,7 +91,12 @@ async function updateProfile(req, res) {
       activityLevel: activityLevel || 'moderate',
       allergies: JSON.stringify(allergies || []),
       vegetarianOnly: !!vegetarianOnly,
-    });
+    };
+    // Update only the profile fields, so displayName/language/emailNotifications survive a profile save;
+    // the defaults apply only when the settings row doesn't exist yet.
+    const existing = await UserSettings.findByPk(req.user.userId);
+    if (existing) await existing.update(profileFields);
+    else await UserSettings.create({ userId: req.user.userId, displayName: '', language: 'he', emailNotifications: false, ...profileFields });
     ok(res, { age, weight, height, sex: sex || null, goal, activityLevel, allergies, vegetarianOnly });
   } catch (err) {
     fail(res, 'INTERNAL_ERROR', err.message, {}, 500);
