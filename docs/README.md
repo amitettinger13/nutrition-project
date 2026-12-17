@@ -25,7 +25,7 @@
 - **תפריט יומי מותאם** — שאלון תזונה (גיל, משקל, גובה, מטרה, אלרגיות) → תפריט breakfast/lunch/dinner + החלפת מנות
 - **פרופיל נשמר ב-DB** — בכניסה חוזרת מכל מכשיר, התפריט נטען אוטומטית ללא מילוי מחדש
 - **ניהול מתכונים (CRUD)** — תזונאי/אדמין יוצרים, עורכים ומוחקים מתכונים
-- **צ'אט AI** — שיחה עם Gemini בstreaming בזמן אמת לפי התפריט האישי
+- **צ'אט AI** — שיחה עם נוטרי (Groq) ב-streaming בזמן אמת לפי התפריט האישי
 - **צ'אט עם תזונאי** — Socket.io: משתמש שולח, תזונאי מקבל התראה בזמן אמת בכל ניווט
 - **הגדרות משתמש** — שם תצוגה, שפה (עברית/אנגלית), התראות דוא"ל
 - **ריבוי שפות** — ממשק מלא בעברית ואנגלית
@@ -83,7 +83,7 @@
 ### AI — `/api/ai`
 | Method | Path | תיאור |
 |--------|------|-------|
-| POST | `/chat` | שליחת הודעה ל-Gemini — תגובה ב-SSE streaming |
+| POST | `/chat` | שליחת הודעה לנוטרי (Groq) — תגובה ב-SSE streaming |
 
 ### Chat — `/api/chat`
 | Method | Path | תיאור | הרשאה |
@@ -114,7 +114,7 @@
 | userId | INT PK | מזהה |
 | firstName, lastName | VARCHAR | שם |
 | email | VARCHAR UNIQUE | אימייל |
-| password | VARCHAR | סיסמה מוצפנת (bcrypt) |
+| password | VARCHAR | סיסמה (כרגע טקסט גלוי, ללא hashing) |
 | userRole | ENUM | `admin` / `nutritionist` / `user` |
 | createDate, updateDate | DATETIME | תאריכים |
 

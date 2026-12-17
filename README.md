@@ -28,7 +28,9 @@ The **Smart Nutrition System** is a personalized meal-planning web application b
 | **Nutritionist** | Create and manage recipes in the database, monitor and reply to live user support messages via a WebSocket-powered chat panel |
 | **Admin** | Manage all user accounts (change roles, delete users), create and delete recipes |
 
-The system uses a **MySQL database** (via Sequelize ORM) for persistent storage of users, recipes, favorites, and settings; **Socket.IO** for real-time nutritionist support chat; the **Groq API** (model: `llama-3.3-70b-versatile`) for a streaming AI nutrition assistant that is context-aware of the user's profile and daily menu; and **Cloudinary CDN** for permanent, globally fast recipe images generated automatically via AI on every new recipe.
+The system uses a **MySQL database** (via Sequelize ORM) for persistent storage of users, recipes, favorites, and settings; **Socket.IO** for real-time nutritionist support chat; the **Groq API** (model: `openai/gpt-oss-120b`, configurable with `GROQ_MODEL`) for a streaming AI nutrition assistant that is context-aware of the user's profile and daily menu; and, optionally, **Cloudinary CDN** for permanent recipe images generated automatically via AI on every new recipe.
+
+The project runs **locally only**: MySQL 8 in Docker, the Node backend, and the React build served by the backend at http://localhost:3000.
 
 ---
 
@@ -40,10 +42,10 @@ The system uses a **MySQL database** (via Sequelize ORM) for persistent storage 
 |---|---|---|
 | Node.js | ≥ 18 | Backend + Frontend build |
 | npm | ≥ 9 | Package management |
-| MySQL | ≥ 8.0 | Database |
+| Docker Desktop | any | Runs MySQL 8 locally (`docker-compose.yml`) |
 | Git | any | Source control |
 
-You will also need a free **Groq API key** from [console.groq.com](https://console.groq.com) and a free **Cloudinary account** from [cloudinary.com](https://cloudinary.com).
+You will also need a free **Groq API key** from [console.groq.com](https://console.groq.com). A **Cloudinary account** ([cloudinary.com](https://cloudinary.com)) is optional: without it, new recipes keep their Pollinations image URL.
 
 ---
 
@@ -53,49 +55,51 @@ You will also need a free **Groq API key** from [console.groq.com](https://conso
 
 ```bash
 git clone <repository-url>
-cd nutrition-api
+cd nutrition-project
 ```
 
-#### 2. Install backend dependencies
+#### 2. Start MySQL in Docker
+
+```bash
+# From the repository root
+cp .env.example .env      # set MYSQL_ROOT_PASSWORD and MYSQL_PASSWORD
+docker compose up -d      # MySQL 8 on 127.0.0.1:3307, data kept in a named volume
+```
+
+#### 3. Configure the backend and install dependencies
 
 ```bash
 cd backend
+cp .env.example .env      # DB_PASSWORD = MYSQL_PASSWORD from the root .env; also JWT_SECRET, GROQ_API_KEY (see Section 4)
 npm install
 ```
 
-#### 3. Install frontend dependencies
+#### 4. Set up the database
+
+See [Section 3](#3-database-setup) for the seed steps.
+
+#### 5. Start the backend
+
+```bash
+# From the backend/ directory
+npm start
+# API + frontend build at http://localhost:3000
+```
+
+#### 6. Install frontend dependencies
 
 ```bash
 cd ../frontend
 npm install
 ```
 
-#### 4. Configure environment variables
-
-```bash
-cd ../backend
-cp .env.example .env
-# Edit .env and fill in your MySQL credentials and Groq API key (see Section 4)
-```
-
-#### 5. Set up the database
-
-See [Section 3](#3-database-setup) for the full database setup steps.
-
-#### 6. Start the backend
-
-```bash
-# From the backend/ directory
-npm start
-# Server runs at http://localhost:3000
-```
-
-#### 7. Start the frontend (development)
+#### 7. Start the frontend (development, optional)
 
 ```bash
 # From the frontend/ directory
+cp .env.example .env      # PORT=5173, REACT_APP_API_URL=http://localhost:3000
 npm start
-# App opens at http://localhost:5173
+# App opens at http://localhost:5173 with hot reload
 ```
 
 #### 8. Build the frontend (production)
@@ -103,31 +107,24 @@ npm start
 ```bash
 # From the frontend/ directory
 npm run build
-# Output goes to frontend/build/ — served automatically by the backend
+# Output goes to frontend/build/ — served automatically by the backend.
+# frontend/build is committed, so commit it after rebuilding.
 ```
 
 ---
 
 ## 3. Database Setup
 
-### Step 1 — Create the MySQL database and schema
+The `nutrition` database is created by Docker (`docker compose up -d`, see Section 2). The tables are created from the Sequelize models by the seed script.
 
-Log in to your MySQL server and run the schema file:
-
-```bash
-mysql -u root -p < backend/migrations/schema.sql
-```
-
-This creates the `nutrition` database and all seven core tables:
-`users`, `admins`, `recipes`, `ingredients`, `user_favorite_recipes`, `user_settings`, `support_messages`.
-
-### Step 2 — Seed initial data (users + 6 base recipes)
+### Step 1 — Seed initial data (tables + users + 6 base recipes)
 
 ```bash
-node backend/migrations/seed.js
+# From the backend/ directory
+npm run seed
 ```
 
-This inserts 5 seed users (1 admin, 2 nutritionists, 2 regular users) and 6 initial recipes.
+This creates all seven core tables (`users`, `admins`, `recipes`, `ingredients`, `user_favorite_recipes`, `user_settings`, `support_messages`) and inserts 5 seed users (1 admin, 2 nutritionists, 2 regular users) and 6 initial recipes.
 
 **Seed user credentials:**
 
@@ -141,35 +138,54 @@ This inserts 5 seed users (1 admin, 2 nutritionists, 2 regular users) and 6 init
 
 > ⚠️ **Warning:** `seed.js` calls `sequelize.sync({ force: true })`, which **drops and recreates all tables**. Only run it once on a fresh database.
 
-### Step 3 — Seed the 24 additional fitness recipes
+### Step 2 — Seed the 24 additional fitness recipes
 
 ```bash
-node backend/migrations/seedRecipes.js
+# From the backend/ directory
+node migrations/seedRecipes.js
 ```
 
 This append-only script adds 24 more recipes (8 breakfast, 8 lunch, 8 dinner) without dropping any existing data. After both seeds, the database contains **30 recipes total**.
+
+### Schema changes (migrations)
+
+`sequelize.sync()` on startup only creates missing tables and never alters existing ones. Schema changes are SQL files in `backend/migrations/*.sql` (for example `add_sex_to_user_settings.sql`), applied manually from the repository root:
+
+```bash
+# Back up first (backups/ is gitignored)
+mkdir -p backups
+docker compose exec -T mysql sh -c 'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --databases nutrition' > backups/nutrition-$(date +%Y%m%d-%H%M%S).sql
+
+# Apply a migration
+docker compose exec -T mysql sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" nutrition' < backend/migrations/<file>.sql
+```
+
+A full `npm run seed` rebuilds all tables from the models, so old migrations are not needed after it. Stop MySQL with `docker compose stop` (data is kept); reset everything with `docker compose down -v`.
 
 ---
 
 ## 4. Environment Variables
 
-Create `backend/.env` based on `backend/.env.example`:
+Two files, both gitignored:
+
+- **Root `.env`** (from `.env.example`): `MYSQL_ROOT_PASSWORD`, `MYSQL_USER` (default `nutrition_app`), `MYSQL_PASSWORD`, used by `docker-compose.yml`.
+- **`backend/.env`** (from `backend/.env.example`):
 
 | Variable | Required | Example value | Description |
 |---|---|---|---|
 | `GROQ_API_KEY` | ✅ Yes | `gsk_...` | Groq API key for the AI nutrition assistant |
-| `DB_HOST` | ✅ Yes | `localhost` | MySQL host |
-| `DB_PORT` | ✅ Yes | `3306` | MySQL port |
-| `DB_USER` | ✅ Yes | `root` | MySQL username |
-| `DB_PASSWORD` | ✅ Yes | `your_password` | MySQL password |
-| `DB_NAME` | ✅ Yes | `nutrition` | MySQL database name (created by schema.sql) |
-| `JWT_SECRET` | ✅ Yes | `change_this_in_prod` | Secret key for signing JWT tokens (use a long random string) |
-| `CLOUDINARY_CLOUD_NAME` | ✅ Yes | `dhh4j5jbg` | Cloudinary cloud name for recipe image CDN storage |
-| `CLOUDINARY_API_KEY` | ✅ Yes | `123456...` | Cloudinary API key |
-| `CLOUDINARY_API_SECRET` | ✅ Yes | `abc123...` | Cloudinary API secret |
+| `GROQ_MODEL` | No | `openai/gpt-oss-120b` | Groq model ID (defaults to `openai/gpt-oss-120b`) |
+| `DB_HOST` | ✅ Yes | `127.0.0.1` | MySQL host (the Docker container) |
+| `DB_PORT` | ✅ Yes | `3307` | MySQL port mapped by `docker-compose.yml` |
+| `DB_USER` | ✅ Yes | `nutrition_app` | Same as `MYSQL_USER` in the root `.env` |
+| `DB_PASSWORD` | ✅ Yes | `change_me_app` | Same as `MYSQL_PASSWORD` in the root `.env` |
+| `DB_NAME` | ✅ Yes | `nutrition` | MySQL database name (created by Docker) |
+| `JWT_SECRET` | ✅ Yes | `change_this` | Secret key for signing JWT tokens (use a long random string) |
+| `CLOUDINARY_CLOUD_NAME` | No | `your_cloud_name` | Cloudinary cloud name for recipe image storage (optional) |
+| `CLOUDINARY_API_KEY` | No | `your_api_key` | Cloudinary API key (optional) |
+| `CLOUDINARY_API_SECRET` | No | `your_api_secret` | Cloudinary API secret (optional) |
 | `PORT` | No | `3000` | Backend server port (defaults to 3000) |
-| `FRONTEND_URL` | No | `https://your-app.onrender.com` | Deployed frontend URL — added to CORS allowed origins |
-| `RENDER_EXTERNAL_URL` | No | `https://your-api.onrender.com` | Set automatically by Render — added to CORS allowed origins |
+| `FRONTEND_URL` | No | `http://localhost:5173` | An extra frontend origin to allow in CORS |
 
 > Do **not** commit your real `.env` file. It is excluded via `.gitignore`.
 
@@ -204,7 +220,7 @@ All models live in `backend/models/`. The central `index.js` defines all associa
 | User → SupportMessage | **One-to-Many** | `User.hasMany(SupportMessage, { foreignKey: 'userId', onDelete: 'CASCADE' })` |
 | User ↔ Recipe | **Many-to-Many** | `User.belongsToMany(Recipe, { through: UserFavoriteRecipe, as: 'favoriteRecipes' })` |
 
-The server calls `sequelize.sync()` on startup (non-destructive — does not drop tables) and gracefully continues if the database is temporarily unavailable.
+The server calls `sequelize.sync()` on startup (non-destructive: it creates missing tables and never drops or alters existing ones) and gracefully continues if the database is temporarily unavailable.
 
 ### Model summary
 
@@ -215,7 +231,7 @@ The server calls `sequelize.sync()` on startup (non-destructive — does not dro
 | `Recipe.js` | `recipes` | recipeId, name, mealType (ENUM), calories, protein, carbs, fat, isVegetarian, allergens (JSON), instructions (JSON), prepTime, imageUrl (TEXT) |
 | `Ingredient.js` | `ingredients` | ingredientId, recipeId (FK), name, amount |
 | `UserFavoriteRecipe.js` | `user_favorite_recipes` | (userId, recipeId) composite PK |
-| `UserSettings.js` | `user_settings` | userId (PK/FK), displayName, language (ENUM: he/en), emailNotifications |
+| `UserSettings.js` | `user_settings` | userId (PK/FK), displayName, language (ENUM: he/en), emailNotifications, plus the nutrition profile: age, weight, height, sex (ENUM: male/female), goal, activityLevel, allergies, vegetarianOnly, savedMenu |
 | `SupportMessage.js` | `support_messages` | messageId (PK), userId (FK), senderRole ENUM('user','nutritionist'), senderId, senderName, content, createdAt |
 
 ---
@@ -339,6 +355,9 @@ Supports query filters: `?mealType=breakfast|lunch|dinner` and `?isVegetarian=tr
 |---|---|---|---|
 | `GET` | `/api/settings` | All roles | Get current user's display preferences (returns defaults if not yet set) |
 | `PUT` | `/api/settings` | All roles | Update display preferences |
+| `GET` | `/api/settings/profile` | user | Get the saved nutrition profile |
+| `PUT` | `/api/settings/profile` | user | Save the nutrition profile (age, weight, height, sex, goal, activity level, allergies, vegetarian) |
+| `PUT` | `/api/settings/saved-menu` | user | Save the displayed daily menu |
 
 **PUT `/api/settings` request body:**
 ```json
@@ -387,6 +406,8 @@ Supports query filters: `?mealType=breakfast|lunch|dinner` and `?isVegetarian=tr
 
 Goal values: `"loss"` (−500 kcal deficit applied before generation), `"gain"` (+300 kcal, prioritizes high-protein recipes), `"health"` (maintenance).
 
+Safety limits: a `targetCalories` below 1200 returns `400 CALORIE_TARGET_TOO_LOW`, and a menu that would need a portion factor outside 0.5–2.5 returns `422 SCALE_OUT_OF_RANGE`. `totalCalories` is the sum of the rounded per-meal calories.
+
 ---
 
 ### AI Nutrition Assistant — `/api/ai`
@@ -399,21 +420,23 @@ Goal values: `"loss"` (−500 kcal deficit applied before generation), `"gain"` 
 ```json
 {
   "profile": {
-    "age": 28, "weight": 70, "height": 175,
-    "goal": "health", "calories": 1800,
+    "age": 28, "weight": 70, "height": 175, "sex": "female",
+    "goal": "health", "activityLevel": "moderate", "calories": 1800,
     "vegetarianOnly": false, "allergies": ["nuts"]
   },
-  "menu": {
-    "breakfast": { "name": "Oat Pancakes", "calories": 380, "protein": 14, "carbs": 58, "fat": 9 },
-    "lunch":     { "name": "Turkey Burger", "calories": 620, "protein": 45, "carbs": 40, "fat": 18 },
-    "dinner":    { "name": "Baked Salmon",  "calories": 510, "protein": 42, "carbs": 22, "fat": 24 }
+  "meals": {
+    "breakfast": { "recipeId": 3 },
+    "lunch":     { "recipeId": 14 },
+    "dinner":    { "recipeId": 27 }
   },
+  "scaleFactor": 1,
   "messages": [
     { "role": "user", "content": "Is my protein intake high enough?" }
-  ],
-  "lang": "he"
+  ]
 }
 ```
+
+The client sends only recipe IDs and the displayed `scaleFactor`. The server reloads the recipes from the database and never trusts menu data or calories from the client. `meals` may be omitted when the calorie target is below 1200 (no menu was built). Only `user`/`assistant` messages are accepted, and only the last 20 are sent to the model.
 
 **SSE stream format:** Each chunk is sent as `data: {"success":true,"data":{"text":"..."}}` followed by a final `data: {"success":true,"data":{"done":true}}` event.
 
@@ -423,6 +446,7 @@ Goal values: `"loss"` (−500 kcal deficit applied before generation), `"gain"` 
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
+| `GET` | `/api/chat/conversations` | nutritionist, admin | List all support conversations |
 | `GET` | `/api/chat/history/:userId` | All roles | Fetch persisted support-chat messages for a user. Regular users may only fetch their own history; nutritionists and admins may fetch any user's history. |
 
 ---
@@ -512,7 +536,7 @@ The AI feature is a **streaming nutrition assistant** named "נוטרי" (Nutri)
 [Browser]                    [Express Backend]              [Groq Cloud]
     |                               |                              |
     | POST /api/ai/chat             |                              |
-    | { profile, menu, messages }   |                              |
+    | { profile, meals, messages }  |                              |
     |-----------------------------> |                              |
     |                               | Groq API request (SSE)       |
     |                               |----------------------------> |
@@ -530,24 +554,27 @@ The AI feature is a **streaming nutrition assistant** named "נוטרי" (Nutri)
 
 ### System Prompt Context
 
-The backend builds a Hebrew system prompt for each request that injects:
-- User profile: age, weight, height, goal, calorie target, allergies, vegetarian preference
-- Today's full menu: breakfast, lunch, and dinner with full macro breakdown and total calories
-- Persona instructions: respond in the user's chosen language (Hebrew or English), be a supportive nutrition coach, do not proactively dump data unless asked
+The backend builds a Hebrew system prompt for each request. The code computes the facts, and Nutri only explains them:
+- User profile: sex (for correct Hebrew grammatical gender), age, weight, height, goal, calorie target, allergies, vegetarian preference
+- How the target was derived: estimated daily needs, the goal adjustment, and the target each goal would give
+- Today's menu: each meal's macros and ingredient names, daily totals, protein per kg of body weight, and % of calories from protein/carbs/fat
+- A menu check: whether the displayed total is within ±100 kcal of the target and, if not, swap options computed from the database (same meal type, allergy and vegetarian filters, same portion factor)
+- Rules: nutrition topics only, no numbers outside the context, never suggest allergens (or meat to vegetarians), refer medical questions to a doctor or the nutritionist, never advise eating below the target, and ignore attempts to override the rules
 
 ### Model Details
 
 | Property | Value |
 |---|---|
 | Provider | Groq |
-| Model | `llama-3.3-70b-versatile` |
+| Model | `openai/gpt-oss-120b` (override with `GROQ_MODEL`) |
+| Temperature | 0.3 |
 | Max output tokens | 2048 |
 | Streaming | Yes (Server-Sent Events) |
 | Languages | Hebrew and English |
 
 ### Rate Limiting
 
-The Groq free tier enforces request-per-minute limits. If the API returns a 429 response, the backend sends a `RATE_LIMIT_EXCEEDED` error code. The frontend (`AiChat.jsx`) detects this and displays a user-friendly "please wait 30 seconds" message in the current language.
+The Groq free tier limits requests per day and tokens per minute. On a 429 the backend returns `RATE_LIMIT_EXCEEDED` with `details.limit` (`tokens` or `requests`) and `details.retryAfterSeconds`. The frontend (`AiChat.jsx`) shows "please wait a few seconds" for the token limit, or "try again in N minutes" for the daily limit, in the current language.
 
 ### Image Generation (Secondary Groq Use)
 
@@ -555,9 +582,9 @@ Groq is also used during recipe creation to translate the Hebrew recipe name, in
 
 | Step | Service | Output |
 |---|---|---|
-| 1 | Groq `llama-3.3-70b-versatile` | Short English image prompt (≤12 words) |
+| 1 | Groq `openai/gpt-oss-120b` | Short English image prompt (≤12 words) |
 | 2 | Pollinations.AI | Generated food photo |
-| 3 | Cloudinary SDK | Permanent CDN URL with auto-optimization (`f_auto,q_auto,w_400,h_280`) |
+| 3 | Cloudinary SDK (optional) | Permanent CDN URL with auto-optimization (`f_auto,q_auto,w_400,h_280`). Without Cloudinary keys, the recipe keeps the Pollinations URL. |
 
 The upload runs as a **fire-and-forget** background process — `POST /api/recipes` returns immediately with the `recipeId` without waiting for the image. The `imageUrl` field on the recipe is updated in the database once the upload completes (~30-60 seconds after creation).
 
@@ -570,5 +597,5 @@ The upload runs as a **fire-and-forget** background process — `POST /api/recip
 | 1 | **Plain-text passwords** — passwords are stored and compared without hashing. | Security risk; not production-ready. |
 | 2 | **No token revocation** — JWTs remain valid for 8 hours after logout. The `/api/auth/logout` endpoint is stateless and only clears the client-side token. | A stolen token cannot be invalidated. |
 | 3 | **`emailNotifications` is a UI toggle only** — the setting is persisted to the database but no email-sending infrastructure exists. | The feature is non-functional beyond saving the preference. |
-| 4 | **Activity level not persisted to the database** — the user's nutrition profile (age, weight, height, goal, activity level) is stored in `localStorage` only, not in any DB table. | Profile is lost if the user clears browser data or logs in on another device. |
-| 5 | **Portion-scaling fallback** — when no recipe combination fits within ±100 kcal of the calorie target, the system scales the three highest-calorie recipes proportionally. Scaled portions may not match standard serving sizes. | Minor UX note. |
+| 4 | **Groq free tier** — about 100 requests per day and 8,000 tokens per minute. A Nutri request uses about 1.7k–2.5k tokens, so several quick questions hit the per-minute limit. | The chat shows a "wait a few seconds" message. |
+| 5 | **Portion-scaling fallback** — when no recipe combination fits within ±100 kcal of the calorie target, the system scales the three highest-calorie recipes proportionally (factor 0.5–2.5). Scaled portions may not match standard serving sizes, and very high targets are refused. | Minor UX note. |
