@@ -101,6 +101,8 @@ const translations = {
       swapLabel: 'החלף',
       currentMeal: '✓ נוכחי',
       swapTo: { breakfast: 'שנה לבוקר', lunch: 'שנה לצהריים', dinner: 'שנה לערב' },
+      servingNoteStandard: '* ערכים תזונתיים לפי מנה סטנדרטית',
+      servingNoteScaled: '* ערכים תזונתיים לפי גודל המנה בתפריט שלך (×{factor} מהמנה הסטנדרטית)',
     },
     card: {
       mealTypes: { breakfast: 'ארוחת בוקר', lunch: 'ארוחת צהריים', dinner: 'ארוחת ערב' },
@@ -328,6 +330,8 @@ const translations = {
       swapLabel: 'Swap',
       currentMeal: '✓ Current',
       swapTo: { breakfast: 'Use for Breakfast', lunch: 'Use for Lunch', dinner: 'Use for Dinner' },
+      servingNoteStandard: '* Nutrition values per standard serving',
+      servingNoteScaled: '* Nutrition values at your menu portion size (×{factor} the standard serving)',
     },
     card: {
       mealTypes: { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner' },

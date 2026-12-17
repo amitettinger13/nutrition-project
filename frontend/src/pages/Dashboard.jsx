@@ -306,14 +306,23 @@ export default function Dashboard() {
     ? compatibleRecipes.filter(r => favoriteIds.has(r.recipeId))
     : compatibleRecipes;
 
+  // Show nutrition values at the user's portion size (same rounding as handleSwap).
+  // Rows keep their base values, so handleSwap applies the factor only once.
+  const scaled = (key) => (v) => {
+    if (!scaleInfo || v == null) return v;
+    return key === 'calories'
+      ? Math.round(v * scaleInfo.factor)
+      : Math.round(v * scaleInfo.factor * 10) / 10;
+  };
+
   // Column definitions for the compatible recipes table including the swap action column
   const tableColumns = [
     { key: 'name', label: t.table.name },
     { key: 'mealType', label: t.table.mealType, render: (v) => t.table.mealTypes[v] || v },
-    { key: 'calories', label: t.table.calories },
-    { key: 'protein', label: t.table.protein },
-    { key: 'carbs', label: t.table.carbs },
-    { key: 'fat', label: t.table.fat },
+    { key: 'calories', label: t.table.calories, render: scaled('calories') },
+    { key: 'protein', label: t.table.protein, render: scaled('protein') },
+    { key: 'carbs', label: t.table.carbs, render: scaled('carbs') },
+    { key: 'fat', label: t.table.fat, render: scaled('fat') },
     ...(isUserRole ? [{
       key: '_fav',
       label: '❤️',
@@ -530,7 +539,11 @@ export default function Dashboard() {
               <div className="table-section-header">
                 <div>
                   <h3>{t.dashboard.tableTitle}</h3>
-                  <p className="table-subtitle">* ערכים תזונתיים לפי מנה סטנדרטית</p>
+                  <p className="table-subtitle">
+                    {scaleInfo
+                      ? t.table.servingNoteScaled.replace('{factor}', scaleInfo.factor.toFixed(1))
+                      : t.table.servingNoteStandard}
+                  </p>
                 </div>
                 {isUserRole && (
                   <button
