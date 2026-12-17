@@ -5,10 +5,11 @@
 
 ## פרטי גישה
 
-### אתר
+### אתר (מקומי)
 ```
-https://nutrition-backend-0sku.onrender.com
+http://localhost:3000
 ```
+הפעלה: `docker compose up -d`, ואז `cd backend && npm start` (פירוט ב-`docs/README.md`).
 
 ### משתמשים מוכנים
 | תפקיד | אימייל | סיסמה |
@@ -17,12 +18,12 @@ https://nutrition-backend-0sku.onrender.com
 | Nutritionist | avi@example.com | 123456 |
 | User | dana@example.com | 123456 |
 
-### AWS RDS — MySQL Workbench
+### MySQL מקומי (Docker) — MySQL Workbench
 ```
-Host:     nutrition-db.czasoe0gahwc.eu-north-1.rds.amazonaws.com
-Port:     3306
-Username: admin
-Password: a9089147
+Host:     127.0.0.1
+Port:     3307
+Username: MYSQL_USER מקובץ ה-.env בשורש (ברירת מחדל: nutrition_app)
+Password: MYSQL_PASSWORD מקובץ ה-.env בשורש (לא נשמר ב-git)
 Database: nutrition
 ```
 
@@ -88,7 +89,7 @@ Database: nutrition
 הוראות:     בשל אורז, טגן ירקות, ערבב
 ```
 לחץ **"הוסף מתכון"** → **נוצרת שורה בDB** ✓
-> (תמונה AI מתחילה להיווצר ברקע — תוך ~30 שניות תעלה ל-Cloudinary אוטומטית)
+> (תמונת AI נוצרת ברקע. ההעלאה ל-Cloudinary קורית רק אם פרטי Cloudinary מוגדרים ב-`backend/.env`; אחרת נשמר URL של Pollinations)
 
 #### UPDATE — עריכת מתכון קיים
 1. לחץ **"ניהול מתכונים"** בnavbar
@@ -172,7 +173,7 @@ FROM recipes
 ORDER BY recipeId DESC
 LIMIT 3;
 ```
-> מראה: המתכון "אורז עם ירקות" + URL של Cloudinary (res.cloudinary.com/...) שנוצר אוטומטית ע"י AI
+> מראה: המתכון "אורז עם ירקות" + URL של התמונה שנוצרה ע"י AI (Cloudinary אם מוגדר, אחרת Pollinations)
 
 ### שאילתה 3 — הגדרות שעודכנו
 ```sql
